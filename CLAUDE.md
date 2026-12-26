@@ -82,7 +82,7 @@ The rules of a field are compiled ahead of time (`aot.rs`): a function per field
 1. Bump `version` in the root `Cargo.toml` and the exact pins `=x.y.z` of `livr-core` and `livr-macros` next to it: the generated code uses internals of livr-core, so the three crates are released together with the same version.
 2. Add the version to `CHANGELOG.md`; run the commands above, including `cargo publish --workspace --dry-run`.
 3. Commit, tag `vX.Y.Z`, push, and create a GitHub release from the CHANGELOG entry.
-4. `cargo publish --workspace` publishes livr-core, livr-macros and livr in order and waits for the index (cargo 1.90 or newer).
+4. The tag starts `.github/workflows/publish.yml`: `cargo publish --workspace` publishes livr-core, livr-macros and livr in order and waits for the index (cargo 1.90 or newer).
 5. Then `rust-livr-axum`: raise its `livr` version if it needs the new release, and publish it (see its CLAUDE.md).
 6. The LIVR site ([koorchik/LIVR](https://github.com/koorchik/LIVR)) runs `conformance/rust` against `livr` from crates.io, with the requirement `livr = "0.2"`: a 0.2.x release shows up on the next deploy; for 0.3 update `conformance/rust/Cargo.toml` there. `NATIVE=1 LIVR_RUST_PATH="$PWD/../rust-livr" conformance/run.sh rust`, run in the LIVR checkout, tests this checkout instead (an absolute path; the Docker mode always uses crates.io).
 
